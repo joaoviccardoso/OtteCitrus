@@ -39,10 +39,12 @@ html.lenis, html.lenis body { height: auto; }
 .nav > button:hover, .nav > button.active { color: var(--green); }
 .nav > button.active:after { width: 100%; }
 .header-actions { display: flex; align-items: center; gap: 20px; }
-.lang-switch { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; }
-.lang-switch button { border: 0; background: none; padding: 4px 0; color: #9aa19d; }
+.lang-switch { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; }
+.lang-switch button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; padding: 4px 0; color: #9aa19d; transition: color .25s; }
 .lang-switch button.active { color: var(--green); }
 .lang-switch i { width: 1px; height: 12px; background: #d5dad7; }
+.flag { display: block; width: 20px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(32,43,37,.14); opacity: .55; filter: saturate(.7); transition: opacity .25s, filter .25s; }
+.lang-switch button:hover .flag, .lang-switch button.active .flag { opacity: 1; filter: none; }
 .btn { border: 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 16px; padding: 0 21px; font-size: 13px; font-weight: 600; transition: transform .25s, background .25s; }
 .btn:hover { transform: translateY(-2px); }
 .btn-green { color: white; background: var(--green); }

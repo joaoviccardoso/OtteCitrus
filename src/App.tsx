@@ -31,7 +31,7 @@ const content = {
     eyebrow: 'Intermediação comercial de citrus',
     heroTitle: 'Nosso mundo?',
     heroAccent: 'É Citrus!',
-    heroText: 'Conectamos produtores, barracões e indústrias com proximidade, inteligência comercial e profundo conhecimento do campo.',
+    heroText: 'Atuamos na intermediação comercial de citrus, realizando a aquisição de frutas junto a produtores rurais e negociando o fornecimento para packing house do mercado in natura e indústrias de suco e processamento.',
     discover: 'Conheça a OTTE',
     national: 'Atuação nacional',
     homeIntroTitle: 'Negócios que começam no campo e chegam mais longe.',
@@ -46,7 +46,7 @@ const content = {
     marketsTitle: 'Do pomar a cada mercado',
     marketsText: 'Estratégias comerciais específicas para diferentes destinos da fruta.',
     fresh: 'Mercado in natura',
-    freshText: 'Conectamos produtores a barracões e compradores que valorizam padrão, variedade e regularidade.',
+    freshText: 'Conectamos produtores a packing houses e compradores que exigem padrão, variedade e regularidade.',
     industry: 'Indústria',
     industryText: 'Organizamos operações para processamento, alinhando colheita, qualidade e logística contratada pela OTTE.',
     learn: 'Saiba mais',
@@ -68,7 +68,7 @@ const content = {
     nameTitle: 'A origem do nome',
     nameText: 'OTTE é a assinatura de uma origem familiar e de um compromisso pessoal com cada negociação. CITRUS declara, de forma direta, o universo ao qual a empresa dedica seu conhecimento, sua energia e seu futuro.',
     pillars: [
-      ['Missão', 'Conectar produtores e compradores, conduzindo negociações eficientes, transparentes e sustentáveis para a cadeia citrícola.'],
+      ['Missão', 'Atuar na intermediação comercial de citrus, atendendo produtores, packing house e indústriascom seriedade e compromisso.'],
       ['Visão', 'Ser referência nacional em intermediação de citrus, reconhecida pela confiança e excelência em cada operação.'],
       ['Valores', 'Ética, proximidade, transparência, compromisso, conhecimento e respeito pelo campo.'],
     ],
@@ -76,9 +76,38 @@ const content = {
     citrusTitle: 'Citrus em toda a sua diversidade.',
     citrusLead: 'Conhecemos as características, a sazonalidade e os destinos de cada fruta para construir negociações mais assertivas.',
     categories: [
-      ['Laranjas', '/media/fruit-laden-tree.webp', ['Pera Rio', 'Natal', 'Valência', 'Lima', 'Folha Murcha', 'Bahia', 'Baianinha', 'Murcott']],
-      ['Limões', '/images/lemons.png', ['Tahiti', 'Siciliano']],
-      ['Tangerinas', '/images/tangerines.png', ['Ponkan']],
+      ['Laranjas', '/media/fruit-laden-tree.webp', [
+        'Pera Rio',
+        'Natal',
+        'Valência',
+        'Hamlin',
+        'Folha Murcha',
+        'Bahia',
+        'Baianinha',
+        'Lima',
+        'Rubi',
+        'Westin',
+        'Seleta',
+        'Charmute',
+        'Cara Cara',
+        'Sanguínea'
+      ]],
+      ['Limões', '/images/lemons.png', [
+        'Tahiti',
+        'Siciliano',
+        'Galego',
+        'Cravo',
+        'Rosa'
+      ]],
+      ['Tangerinas', '/images/tangerines.png', [
+        'Ponkan',
+        'Murcott',
+        'Mexerica Rio',
+        'Mexerica Cravo',
+        'Tangerina Cravo',
+        'Clementina',
+        'Dekopon'
+      ]],
     ] as [string, string, string[]][],
     fruitNote: 'Disponibilidade sujeita à safra, região e padrão comercial.',
     galleryEyebrow: 'Direto do pomar',
@@ -87,7 +116,7 @@ const content = {
     operationsEyebrow: 'Nossa atuação',
     operationsTitle: 'Coordenação precisa. Negócios mais fluidos.',
     operationsLead: 'Atuamos como elo comercial e operacional, coordenando as etapas necessárias para que cada negociação aconteça com clareza e eficiência.',
-    packingTitle: 'Atendimento aos barracões',
+    packingTitle: 'Atendimento aos packing house',
     packingSteps: [
       ['Intermediação', 'Aproximamos produtores e compradores, alinhando variedade, volume, padrão e condições comerciais.'],
       ['Organização da colheita', 'Coordenamos o planejamento e o ritmo da colheita junto às partes envolvidas.'],
@@ -141,7 +170,7 @@ const content = {
     eyebrow: 'Citrus commercial brokerage',
     heroTitle: 'Our world?',
     heroAccent: 'It’s Citrus!',
-    heroText: 'We connect growers, packing houses and industries through close relationships, commercial intelligence and a deep understanding of the field.',
+    heroText: 'We connect producers, storage facilities, and industries through proximity, commercial intelligence, and deep, on-the-ground expertise.',
     discover: 'Discover OTTE',
     national: 'Nationwide reach',
     homeIntroTitle: 'Business that starts in the field and goes further.',
@@ -178,7 +207,7 @@ const content = {
     nameTitle: 'The origin of our name',
     nameText: 'OTTE is the signature of a family origin and a personal commitment to every negotiation. CITRUS directly expresses the world to which the company dedicates its expertise, energy and future.',
     pillars: [
-      ['Mission', 'Connect growers and buyers through efficient, transparent and sustainable negotiations for the citrus chain.'],
+      ['Mission', 'Engage in the commercial intermediation of citrus, serving producers, packing houses, and industrial processorswith seriousness and commitment.'],
       ['Vision', 'Become a nationwide reference in citrus brokerage, recognized for trust and excellence in every operation.'],
       ['Values', 'Ethics, proximity, transparency, commitment, expertise and respect for the field.'],
     ],
@@ -186,9 +215,38 @@ const content = {
     citrusTitle: 'Citrus in all its diversity.',
     citrusLead: 'We understand the characteristics, seasonality and destinations of each fruit to build better negotiations.',
     categories: [
-      ['Oranges', '/media/fruit-laden-tree.webp', ['Pera Rio', 'Natal', 'Valencia', 'Lima', 'Folha Murcha', 'Bahia', 'Baianinha', 'Murcott']],
-      ['Lemons & limes', '/images/lemons.png', ['Tahiti lime', 'Sicilian lemon']],
-      ['Tangerines', '/images/tangerines.png', ['Ponkan']],
+      ['Oranges', '/media/fruit-laden-tree.webp', [
+        'Pera Rio',
+        'Natal',
+        'Valencia',
+        'Hamlin',
+        'Folha Murcha',
+        'Bahia',
+        'Baianinha',
+        'Lima',
+        'Rubi',
+        'Westin',
+        'Seleta',
+        'Charmute',
+        'Cara Cara',
+        'Blood orange'
+      ]],
+      ['Lemons & limes', '/images/lemons.png', [
+        'Tahiti lime',
+        'Sicilian lemon',
+        'Galego lime',
+        'Cravo lemon',
+        'Rosa lemon'
+      ]],
+      ['Tangerines', '/images/tangerines.png', [
+        'Ponkan',
+        'Murcott',
+        'Rio tangerine',
+        'Cravo tangerine',
+        'Cravo mandarin',
+        'Clementine',
+        'Dekopon'
+      ]],
     ] as [string, string, string[]][],
     fruitNote: 'Availability is subject to season, region and commercial grade.',
     galleryEyebrow: 'Straight from the orchard',
@@ -197,7 +255,7 @@ const content = {
     operationsEyebrow: 'What we do',
     operationsTitle: 'Precise coordination. Smoother business.',
     operationsLead: 'We act as a commercial and operational link, coordinating the stages required for each negotiation to happen clearly and efficiently.',
-    packingTitle: 'Packing house service',
+    packingTitle: 'Support for packing houses',
     packingSteps: [
       ['Brokerage', 'We connect growers and buyers, aligning variety, volume, grade and commercial terms.'],
       ['Harvest organization', 'We coordinate harvest planning and pace with all parties involved.'],
@@ -253,6 +311,29 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
     leaf: <><path d="M19 4C11 4 5 8 5 15c0 2 1 4 3 5 1-6 4-10 9-13-4 4-6 8-7 13 7 0 10-7 9-16Z" /></>,
   }
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
+}
+
+function Flag({ code }: { code: 'pt' | 'en' }) {
+  return (
+    <svg className="flag" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
+      {code === 'pt' ? (
+        <>
+          <rect width="20" height="14" fill="#009c3b" />
+          <path d="M10 1.6 18 7l-8 5.4L2 7Z" fill="#ffdf00" />
+          <circle cx="10" cy="7" r="3" fill="#002776" />
+          <path d="M7.1 6.3c1.9-.5 4.1-.2 5.8 1" stroke="#fff" strokeWidth=".5" fill="none" />
+        </>
+      ) : (
+        <>
+          <rect width="20" height="14" fill="#012169" />
+          <path d="M0 0l20 14M20 0 0 14" stroke="#fff" strokeWidth="2.6" />
+          <path d="M0 0l20 14M20 0 0 14" stroke="#c8102e" strokeWidth="1.2" />
+          <path d="M10 0v14M0 7h20" stroke="#fff" strokeWidth="4.4" />
+          <path d="M10 0v14M0 7h20" stroke="#c8102e" strokeWidth="2.4" />
+        </>
+      )}
+    </svg>
+  )
 }
 
 function Logo({ inverted = false }: { inverted?: boolean }) {
@@ -455,7 +536,15 @@ export default function App() {
             <div className="mobile-contact"><LinkButton to="contact" className="btn btn-green">{t.contact}<Icon name="arrow" /></LinkButton></div>
           </nav>
           <div className="header-actions">
-            <div className="lang-switch"><button className={lang === 'pt' ? 'active' : ''} onClick={() => setLang('pt')}>PT</button><i /><button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button></div>
+            <div className="lang-switch">
+              <button className={lang === 'pt' ? 'active' : ''} onClick={() => setLang('pt')} aria-label="Português">
+                <Flag code="pt" />PT
+              </button>
+              <i />
+              <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')} aria-label="English">
+                <Flag code="en" />EN
+              </button>
+            </div>
             <LinkButton to="contact" className="btn btn-green desktop-contact">{t.contact}<Icon name="arrow" /></LinkButton>
             <button className="menu-button" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} size={25} /></button>
           </div>
