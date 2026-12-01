@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { useHeroCurtain } from './hooks/useHeroCurtain'
+import Preloader from './Preloader'
 
 type Lang = 'pt' | 'en'
 type Page = 'home' | 'company' | 'citrus' | 'operations' | 'contact' | 'privacy' | 'terms'
@@ -54,8 +55,16 @@ const content = {
     companyEyebrow: 'A empresa',
     companyTitle: 'Uma história construída entre pomares e boas relações.',
     companyLead: 'A OTTE CITRUS nasceu da vivência do seu fundador no agronegócio e da convicção de que uma negociação bem conduzida gera valor para todos os lados.',
-    companyStoryTitle: 'Experiência que virou propósito',
-    companyStory: 'Próxima da realidade dos produtores e atenta às demandas do mercado, a empresa foi criada em Conchal-SP para oferecer uma intermediação mais humana, organizada e estratégica. O que começou com relações de confiança no campo evoluiu para uma atuação conectada a compradores em diferentes regiões do Brasil.',
+    companyStoryTitle: 'Nossa história',
+    companyStory: [
+      'A história da OTTE CITRUS começou a ser construída ainda na juventude de seu fundador, por volta dos 17 anos, quando passou a acompanhar seu avô nas atividades do campo e nas colheitas de citrus.',
+      'Foi nesse contato direto com o ambiente rural que nasceu o interesse pelo setor citrícola. Ao longo desse período, conheceu propriedades, produtores e profissionais do setor, desenvolvendo uma compreensão cada vez maior sobre a atividade e o mercado.',
+      'Com a orientação de um primo que já atuava no ramo, começou a aprofundar seus conhecimentos e a dar os primeiros passos nas negociações de citrus. Com o tempo, adquiriu experiência, desenvolveu seus próprios relacionamentos comerciais e passou a conduzir sua trajetória de forma independente.',
+      'Dessa vivência e do desejo de construir seu próprio caminho nasceu a OTTE CITRUS. O nome OTTE representa o sobrenome de seu fundador, enquanto CITRUS expressa sua ligação com o setor citrícola e com a atividade que deu origem à empresa.',
+      'Atualmente, a OTTE CITRUS atua na intermediação comercial de citrus, realizando a compra de frutas diretamente de produtores rurais e a venda para barracões, que destinam os frutos ao mercado in natura, além de atender diretamente indústrias de suco e processamento.',
+      'Com raízes no campo e foco no setor citrícola, a empresa busca desenvolver sua atuação com seriedade, compromisso e dedicação em cada negociação, construindo relações comerciais duradouras.',
+      'Uma história que começou no campo e continua sendo construída a cada nova etapa.',
+    ],
     nameTitle: 'A origem do nome',
     nameText: 'OTTE é a assinatura de uma origem familiar e de um compromisso pessoal com cada negociação. CITRUS declara, de forma direta, o universo ao qual a empresa dedica seu conhecimento, sua energia e seu futuro.',
     pillars: [
@@ -67,11 +76,14 @@ const content = {
     citrusTitle: 'Citrus em toda a sua diversidade.',
     citrusLead: 'Conhecemos as características, a sazonalidade e os destinos de cada fruta para construir negociações mais assertivas.',
     categories: [
-      ['Laranjas', 'oranges.png', ['Pera Rio', 'Natal', 'Valência', 'Lima', 'Folha Murcha', 'Bahia', 'Baianinha', 'Murcott']],
-      ['Limões', 'lemons.png', ['Tahiti', 'Siciliano']],
-      ['Tangerinas', 'tangerines.png', ['Ponkan']],
+      ['Laranjas', '/media/fruit-laden-tree.webp', ['Pera Rio', 'Natal', 'Valência', 'Lima', 'Folha Murcha', 'Bahia', 'Baianinha', 'Murcott']],
+      ['Limões', '/images/lemons.png', ['Tahiti', 'Siciliano']],
+      ['Tangerinas', '/images/tangerines.png', ['Ponkan']],
     ] as [string, string, string[]][],
     fruitNote: 'Disponibilidade sujeita à safra, região e padrão comercial.',
+    galleryEyebrow: 'Direto do pomar',
+    galleryTitle: 'A fruta em seu melhor momento.',
+    galleryText: 'Registros reais dos pomares que traduzem a qualidade, o cuidado e a força da citricultura.',
     operationsEyebrow: 'Nossa atuação',
     operationsTitle: 'Coordenação precisa. Negócios mais fluidos.',
     operationsLead: 'Atuamos como elo comercial e operacional, coordenando as etapas necessárias para que cada negociação aconteça com clareza e eficiência.',
@@ -153,8 +165,16 @@ const content = {
     companyEyebrow: 'Our company',
     companyTitle: 'A story built among orchards and trusted relationships.',
     companyLead: 'OTTE CITRUS was born from its founder’s experience in agribusiness and the belief that a well-led negotiation creates value for everyone.',
-    companyStoryTitle: 'Experience turned into purpose',
-    companyStory: 'Close to growers’ reality and attentive to market needs, the company was founded in Conchal, São Paulo, to offer a more personal, organized and strategic brokerage service. What began with relationships of trust in the field evolved into a nationwide network of buyers.',
+    companyStoryTitle: 'Our story',
+    companyStory: [
+      'The story of OTTE CITRUS began to take shape during its founder’s youth, at around the age of 17, when he started accompanying his grandfather in fieldwork and citrus harvests.',
+      'It was through this direct contact with rural life that his interest in the citrus sector was born. During this period, he met properties, growers and industry professionals, developing an increasingly deep understanding of the activity and the market.',
+      'With guidance from a cousin who already worked in the business, he began expanding his knowledge and taking his first steps in citrus negotiations. Over time, he gained experience, developed his own commercial relationships and began pursuing his path independently.',
+      'OTTE CITRUS grew from this experience and the desire to build his own path. The name OTTE represents its founder’s surname, while CITRUS expresses his connection to the citrus sector and the activity that gave rise to the company.',
+      'Today, OTTE CITRUS works in citrus commercial brokerage, purchasing fruit directly from rural growers and selling it to packing houses that supply the fresh fruit market, while also serving juice and processing industries directly.',
+      'With roots in the field and a focus on the citrus sector, the company strives to work with integrity, commitment and dedication in every negotiation, building lasting commercial relationships.',
+      'A story that began in the field and continues to be built with every new chapter.',
+    ],
     nameTitle: 'The origin of our name',
     nameText: 'OTTE is the signature of a family origin and a personal commitment to every negotiation. CITRUS directly expresses the world to which the company dedicates its expertise, energy and future.',
     pillars: [
@@ -166,11 +186,14 @@ const content = {
     citrusTitle: 'Citrus in all its diversity.',
     citrusLead: 'We understand the characteristics, seasonality and destinations of each fruit to build better negotiations.',
     categories: [
-      ['Oranges', 'oranges.png', ['Pera Rio', 'Natal', 'Valencia', 'Lima', 'Folha Murcha', 'Bahia', 'Baianinha', 'Murcott']],
-      ['Lemons & limes', 'lemons.png', ['Tahiti lime', 'Sicilian lemon']],
-      ['Tangerines', 'tangerines.png', ['Ponkan']],
+      ['Oranges', '/media/fruit-laden-tree.webp', ['Pera Rio', 'Natal', 'Valencia', 'Lima', 'Folha Murcha', 'Bahia', 'Baianinha', 'Murcott']],
+      ['Lemons & limes', '/images/lemons.png', ['Tahiti lime', 'Sicilian lemon']],
+      ['Tangerines', '/images/tangerines.png', ['Ponkan']],
     ] as [string, string, string[]][],
     fruitNote: 'Availability is subject to season, region and commercial grade.',
+    galleryEyebrow: 'Straight from the orchard',
+    galleryTitle: 'Fruit at its finest.',
+    galleryText: 'Real orchard imagery that reflects the quality, care and strength of citrus growing.',
     operationsEyebrow: 'What we do',
     operationsTitle: 'Precise coordination. Smoother business.',
     operationsLead: 'We act as a commercial and operational link, coordinating the stages required for each negotiation to happen clearly and efficiently.',
@@ -234,11 +257,9 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
 
 function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
-    <div className={`logo ${inverted ? 'logo-inverted' : ''}`} aria-label="OTTE CITRUS">
-      <span className="logo-fruit"><i /><i /></span>
-      <span className="logo-name">OTTE</span>
-      <span className="logo-citrus">CITRUS</span>
-    </div>
+    <span className={`logo ${inverted ? 'logo-inverted' : ''}`}>
+      <img src="/media/otte-citrus-logo.png" alt="OTTE CITRUS" />
+    </span>
   )
 }
 
@@ -260,13 +281,18 @@ export default function App() {
   const [lang, setLang] = useState<Lang>('pt')
   const [page, setPage] = useState<Page>(() => pathToPage[window.location.pathname] || 'home')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [loading, setLoading] = useState(true)
   const t = content[lang]
+
+  // Lenis (uma única vez) + efeito cortina/parallax dos heros (reconstruído a cada troca de página)
+  useSmoothScroll()
+  useHeroCurtain(page)
 
   const navigate = (next: Page) => {
     window.history.pushState({}, '', pageToPath[next])
     setPage(next)
     setMenuOpen(false)
-    scrollToTop()
+    scrollToTop(true)
   }
 
   useEffect(() => {
@@ -284,16 +310,15 @@ export default function App() {
     return () => { window.clearTimeout(timer); observer.disconnect() }
   }, [page, lang])
 
-  useSmoothScroll()
-  useHeroCurtain(page === 'home')
-
   const LinkButton = ({ to, children, className = '' }: { to: Page; children: React.ReactNode; className?: string }) =>
     <button className={className} onClick={() => navigate(to)}>{children}</button>
 
   const Home = () => (
     <>
       <section className="hero">
-        <img src="/images/orchard-hero.png" alt={lang === 'pt' ? 'Pomar de laranjas ao amanhecer' : 'Orange orchard at sunrise'} />
+        <video autoPlay muted loop playsInline preload="auto" poster="/media/orchard-aisle.webp" aria-label={lang === 'pt' ? 'Pomar de laranjas' : 'Orange orchard'}>
+          <source src="/media/orchard-tour.mp4" type="video/mp4" />
+        </video>
         <div className="hero-shade" />
         <div className="container hero-content">
           <div className="hero-copy">
@@ -329,50 +354,55 @@ export default function App() {
         <div className="container">
           <SectionIntro eyebrow={t.national} title={t.marketsTitle} text={t.marketsText} />
           <div className="market-grid">
-            <article className="market-card reveal"><img src="/images/packing-house.png" alt="" /><div className="market-overlay" /><div className="market-copy"><span>01</span><h3>{t.fresh}</h3><p>{t.freshText}</p><LinkButton to="operations" className="text-link text-link-light">{t.learn}<Icon name="arrow" /></LinkButton></div></article>
+            <article className="market-card reveal"><img src="/media/orange-branch.webp" alt={lang === 'pt' ? 'Laranjas maduras no pomar' : 'Ripe oranges in the orchard'} /><div className="market-overlay" /><div className="market-copy"><span>01</span><h3>{t.fresh}</h3><p>{t.freshText}</p><LinkButton to="operations" className="text-link text-link-light">{t.learn}<Icon name="arrow" /></LinkButton></div></article>
             <article className="market-card reveal"><img src="/images/industry.png" alt="" /><div className="market-overlay" /><div className="market-copy"><span>02</span><h3>{t.industry}</h3><p>{t.industryText}</p><LinkButton to="operations" className="text-link text-link-light">{t.learn}<Icon name="arrow" /></LinkButton></div></article>
           </div>
         </div>
         <WaveDivider color="#236b3a" className="wave-bottom" />
       </section>
-      <Cta />
+      {Cta()}
     </>
   )
 
   const Company = () => (
     <>
-      <PageHero eyebrow={t.companyEyebrow} title={t.companyTitle} text={t.companyLead} image="/images/orchard-hero.png" />
+      {PageHero({ eyebrow: t.companyEyebrow, title: t.companyTitle, text: t.companyLead, image: "/media/orchard-sunset.webp", })}
       <section className="section"><div className="container story-grid">
-        <div className="story-image reveal"><img src="/images/packing-house.png" alt="" /><span>CONCHAL<br />SÃO PAULO</span></div>
-        <div className="story-copy reveal"><span className="eyebrow">01 — {t.companyStoryTitle}</span><h2>{t.companyStoryTitle}</h2><p>{t.companyStory}</p><div className="name-block"><span className="eyebrow">02 — OTTE CITRUS</span><h3>{t.nameTitle}</h3><p>{t.nameText}</p></div></div>
+        <div className="story-image reveal"><img src="/media/orange-tree.webp" alt={lang === 'pt' ? 'Pé de laranja carregado' : 'Fruit-laden orange tree'} /><span>CONCHAL<br />SÃO PAULO</span></div>
+        <div className="story-copy reveal"><span className="eyebrow">01 — {t.companyStoryTitle}</span><h2>{t.companyStoryTitle}</h2><div className="story-paragraphs">{t.companyStory.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><div className="name-block"><span className="eyebrow">02 — OTTE CITRUS</span><h3>{t.nameTitle}</h3><p>{t.nameText}</p></div></div>
       </div></section>
       <section className="section pillars-section"><WaveDivider color="#f4f2eb" className="wave-top" /><div className="container"><div className="pillars">{t.pillars.map(([title, text], i) => <article className="pillar reveal" key={title}><span>0{i + 1}</span><Icon name="leaf" size={28} /><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
-      <Cta />
+      {Cta()}
     </>
   )
 
   const Citrus = () => (
     <>
-      <PageHero eyebrow={t.citrusEyebrow} title={t.citrusTitle} text={t.citrusLead} image="/images/oranges.png" />
+      {PageHero({ eyebrow: t.citrusEyebrow, title: t.citrusTitle, text: t.citrusLead, image: "/media/orange-cluster.webp", })}
       <section className="section citrus-section"><div className="container">
         <div className="fruit-list">{t.categories.map(([name, image, fruits], i) => <article className="fruit-row reveal" key={name}>
-          <div className="fruit-image"><img src={`/images/${image}`} alt={name} /><span>0{i + 1}</span></div>
+          <div className="fruit-image"><img src={image} alt={name} /><span>0{i + 1}</span></div>
           <div className="fruit-copy"><span className="eyebrow">CITRUS / 0{i + 1}</span><h2>{name}</h2><div className="fruit-tags">{fruits.map((fruit) => <span key={fruit}>{fruit}</span>)}</div><p>{t.fruitNote}</p></div>
         </article>)}</div>
+        <div className="orchard-gallery">
+          <div className="gallery-copy reveal"><span className="eyebrow">{t.galleryEyebrow}</span><h2>{t.galleryTitle}</h2><p>{t.galleryText}</p></div>
+          <figure className="gallery-image gallery-image-tall reveal"><img src="/media/orange-closeup.webp" alt={lang === 'pt' ? 'Detalhe de laranjas no pé' : 'Close-up of oranges on the tree'} /></figure>
+          <figure className="gallery-image reveal"><img src="/media/orchard-canopy.webp" alt={lang === 'pt' ? 'Laranjeira carregada sob o céu' : 'Fruit-laden orange tree under the sky'} /></figure>
+        </div>
       </div></section>
-      <Cta />
+      {Cta()}
     </>
   )
 
   const Operations = () => (
     <>
-      <PageHero eyebrow={t.operationsEyebrow} title={t.operationsTitle} text={t.operationsLead} image="/images/industry.png" />
+      {PageHero({ eyebrow: t.operationsEyebrow, title: t.operationsTitle, text: t.operationsLead, image: "/images/industry.png", })}
       <section className="section operations-section"><div className="container">
-        <OperationBlock number="01" title={t.packingTitle} image="/images/packing-house.png" steps={t.packingSteps} />
-        <OperationBlock number="02" title={t.industryTitle} image="/images/industry.png" steps={t.industrySteps} reverse />
+        {OperationBlock({ number: "01", title: t.packingTitle, image: "/images/packing-house.png", steps: t.packingSteps })}
+        {OperationBlock({ number: "02", title: t.industryTitle, image: "/images/industry.png", steps: t.industrySteps, reverse: true })}
         <div className="operation-note reveal"><Icon name="leaf" size={30} /><p>{t.operationNote}</p></div>
       </div></section>
-      <Cta />
+      {Cta()}
     </>
   )
 
@@ -412,6 +442,7 @@ export default function App() {
     </article>
   }
 
+  // Chamados como funções (e não como <Componente />) para o React não remontar a página a cada re-render
   const pages: Record<Page, () => React.ReactNode> = { home: Home, company: Company, citrus: Citrus, operations: Operations, contact: Contact, privacy: () => Legal({ type: 'privacy' }), terms: () => Legal({ type: 'terms' }) }
 
   return (
@@ -433,6 +464,7 @@ export default function App() {
       <main>{pages[page]()}</main>
       <footer className="footer"><div className="container footer-main"><Logo inverted /><p>{t.footerText}</p><div className="footer-nav">{t.nav.map(([key, label]) => <button key={key} onClick={() => navigate(key)}>{label}</button>)}</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} OTTE CITRUS. {t.rights}</span><div><button onClick={() => navigate('privacy')}>{t.privacy}</button><button onClick={() => navigate('terms')}>{t.terms}</button></div></div></footer>
       <a className="whatsapp-float" href="https://wa.me/?text=Olá%2C%20OTTE%20CITRUS!" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" size={27} /></a>
+      {loading && <Preloader onDone={() => setLoading(false)} />}
     </div>
   )
 }
