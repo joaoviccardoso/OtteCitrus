@@ -13,6 +13,11 @@ import { initTrackers } from './consent/trackers'
 type Lang = 'pt' | 'en'
 type Page = 'home' | 'company' | 'citrus' | 'operations' | 'contact' | 'privacy' | 'cookies' | 'terms'
 
+// Dados de contato (altere aqui se precisar mudar no futuro)
+const WHATSAPP_NUMBER = '5519999934832' // formato internacional, só números (wa.me)
+const WHATSAPP_DISPLAY = '+55 19 99993-4832'
+const CONTACT_EMAIL = 'contato.ottecitrus@gmail.com'
+
 // Imagens do hero de cada página: a transição as baixa e decodifica enquanto a cortina ainda está entrando
 const heroImages: Record<Page, string[]> = {
   home: ['/media/orchard-hero.png'], // imagem do hero no desktop (no mobile, ver preloadFor)
@@ -174,7 +179,10 @@ const content = {
     contactTitle: 'Vamos falar de citrus?',
     contactLead: 'Estamos em Conchal-SP, conectados às principais regiões produtoras e aos mercados de todo o Brasil.',
     whatsapp: 'WhatsApp',
+    whatsappMessage: 'Olá, OTTE CITRUS! Vim pelo site e gostaria de conversar sobre negociação de citrus.',
     email: 'E-mail',
+    emailSubject: 'Contato pelo site - OTTE CITRUS',
+    emailBody: 'Olá, OTTE CITRUS!\n\nVim pelo site e gostaria de conversar sobre negociação de citrus.\n\nNome:\nTelefone:\nMensagem:',
     instagram: 'Instagram',
     location: 'Localização',
     locationText: 'Conchal — São Paulo, Brasil',
@@ -308,7 +316,10 @@ const content = {
     contactTitle: 'Let’s talk citrus?',
     contactLead: 'We are based in Conchal, São Paulo, connected to key growing regions and markets throughout Brazil.',
     whatsapp: 'WhatsApp',
+    whatsappMessage: 'Hello, OTTE CITRUS! I found you through your website and would like to talk about citrus brokerage.',
     email: 'Email',
+    emailSubject: 'Website contact - OTTE CITRUS',
+    emailBody: 'Hello, OTTE CITRUS!\n\nI found you through your website and would like to talk about citrus brokerage.\n\nName:\nPhone:\nMessage:',
     instagram: 'Instagram',
     location: 'Location',
     locationText: 'Conchal — São Paulo, Brazil',
@@ -396,6 +407,10 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const isDesktop = useIsDesktop()
   const t = content[lang]
+
+  // Links de contato com mensagem padrão (acompanham o idioma selecionado)
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.whatsappMessage)}`
+  const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.emailSubject)}&body=${encodeURIComponent(t.emailBody)}`
 
   // Lenis (uma única vez) + efeito cortina/parallax dos heros (reconstruído a cada troca de página)
   useSmoothScroll()
@@ -567,8 +582,8 @@ export default function App() {
       <section className="contact-hero"><div className="container contact-head"><SectionIntro eyebrow={t.contactEyebrow} title={t.contactTitle} text={t.contactLead} light /></div></section>
       <section className="contact-section"><div className="container contact-grid">
         <div className="contact-list">
-          <a className="contact-item reveal" href="https://wa.me/?text=Olá%2C%20OTTE%20CITRUS!" target="_blank" rel="noreferrer"><Icon name="whatsapp" size={25} /><div><span>{t.whatsapp}</span><strong>{t.contact}</strong></div><Icon name="arrow" /></a>
-          <a className="contact-item reveal" href="mailto:contato@ottecitrus.com.br"><Icon name="mail" size={25} /><div><span>{t.email}</span><strong>contato@ottecitrus.com.br</strong></div><Icon name="arrow" /></a>
+          <a className="contact-item reveal" href={whatsappHref} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={25} /><div><span>{t.whatsapp}</span><strong>{WHATSAPP_DISPLAY}</strong></div><Icon name="arrow" /></a>
+          <a className="contact-item reveal" href={mailHref}><Icon name="mail" size={25} /><div><span>{t.email}</span><strong>{CONTACT_EMAIL}</strong></div><Icon name="arrow" /></a>
           <a className="contact-item reveal" href="https://instagram.com/otte_citrus" target="_blank" rel="noreferrer"><Icon name="insta" size={25} /><div><span>{t.instagram}</span><strong>@otte_citrus</strong></div><Icon name="arrow" /></a>
           <div className="contact-location reveal"><Icon name="pin" size={25} /><div><span>{t.location}</span><strong>{t.locationText}</strong></div></div>
         </div>
@@ -629,7 +644,7 @@ export default function App() {
       </header>
       <main>{pages[page]()}</main>
       <footer className="footer"><div className="container footer-main"><Logo inverted /><p>{t.footerText}</p><div className="footer-nav">{t.nav.map(([key, label]) => <button key={key} onClick={() => navigate(key)}>{label}</button>)}</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} OTTE CITRUS. {t.rights}</span><div><button onClick={() => navigate('privacy')}>{t.privacy}</button><button onClick={() => navigate('cookies')}>{t.cookiesPolicy}</button><button onClick={openCookiePreferences}>{t.cookiePrefs}</button><button onClick={() => navigate('terms')}>{t.terms}</button></div></div></footer>
-      <a className="whatsapp-float" href="https://wa.me/?text=Olá%2C%20OTTE%20CITRUS!" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" size={27} /></a>
+      <a className="whatsapp-float" href={whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" size={27} /></a>
       <PageTransition ref={transition} />
       {loading && <Preloader onDone={() => setLoading(false)} />}
     </div>
