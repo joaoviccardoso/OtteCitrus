@@ -4,19 +4,43 @@ import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { useHeroCurtain } from './hooks/useHeroCurtain'
 import Preloader from './Preloader'
 import PageTransition, { type PageTransitionHandle } from './PageTransition'
+import CookieBanner from './consent/CookieBanner'
+import LegalPage from './consent/LegalPage'
+import MapEmbed from './consent/MapEmbed'
+import { openCookiePreferences } from './consent/consent'
+import { initTrackers } from './consent/trackers'
 
 type Lang = 'pt' | 'en'
-type Page = 'home' | 'company' | 'citrus' | 'operations' | 'contact' | 'privacy' | 'terms'
+type Page = 'home' | 'company' | 'citrus' | 'operations' | 'contact' | 'privacy' | 'cookies' | 'terms'
 
 // Imagens do hero de cada página: a transição as baixa e decodifica enquanto a cortina ainda está entrando
 const heroImages: Record<Page, string[]> = {
-  home: ['/media/orchard-aisle.webp'], // poster do vídeo
-  company: ['/media/orchard-sunset.webp'],
-  citrus: ['/media/orange-cluster.webp'],
+  home: ['/media/orchard-hero.png'], // imagem do hero no desktop (no mobile, ver preloadFor)
+  company: ['/media/orchard-sunset.png'],
+  citrus: ['/media/orange-cluster.png'],
   operations: ['/images/industry.png'],
   contact: [],
   privacy: [],
+  cookies: [],
   terms: [],
+}
+
+/** true em telas de desktop (acima de 980px, mesmo breakpoint do menu mobile no CSS) */
+const DESKTOP_QUERY = '(min-width: 981px)'
+
+/** Imagens a pré-carregar na transição. Na home depende do dispositivo: desktop usa a imagem, mobile usa o poster do vídeo. */
+const preloadFor = (page: Page): string[] =>
+  page === 'home' && !window.matchMedia(DESKTOP_QUERY).matches ? ['/media/orchard-aisle.webp'] : heroImages[page]
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP_QUERY).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY)
+    const onChange = () => setIsDesktop(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return isDesktop
 }
 
 const pathToPage: Record<string, Page> = {
@@ -26,6 +50,7 @@ const pathToPage: Record<string, Page> = {
   '/nossa-atuacao': 'operations',
   '/contato': 'contact',
   '/politica-de-privacidade': 'privacy',
+  '/politica-de-cookies': 'cookies',
   '/termos-de-uso': 'terms',
 }
 
@@ -84,7 +109,7 @@ const content = {
     nameTitle: 'A origem do nome',
     nameText: 'OTTE é a assinatura de uma origem familiar e de um compromisso pessoal com cada negociação. CITRUS declara, de forma direta, o universo ao qual a empresa dedica seu conhecimento, sua energia e seu futuro.',
     pillars: [
-      ['Missão', 'Atuar na intermediação comercial de citrus, atendendo produtores, packing house e indústriascom seriedade e compromisso.'],
+      ['Missão', 'Atuar na intermediação comercial de citrus, atendendo produtores, packing house e indústrias com seriedade e compromisso.'],
       ['Visão', 'Ser referência nacional em intermediação de citrus, reconhecida pela confiança e excelência em cada operação.'],
       ['Valores', 'Ética, proximidade, transparência, compromisso, conhecimento e respeito pelo campo.'],
     ],
@@ -156,16 +181,11 @@ const content = {
     openMap: 'Abrir no Google Maps',
     footerText: 'Intermediação de Citrus para o mercado in natura e a indústria.',
     privacy: 'Política de Privacidade',
+    cookiesPolicy: 'Política de Cookies',
+    cookiePrefs: 'Preferências de cookies',
     terms: 'Termos de Uso',
     rights: 'Todos os direitos reservados.',
     legalUpdated: 'Última atualização: maio de 2025',
-    privacyTitle: 'Política de Privacidade',
-    privacyBody: [
-      ['1. Compromisso com a privacidade', 'A OTTE CITRUS respeita a sua privacidade e trata dados pessoais de acordo com a legislação brasileira aplicável, incluindo a Lei Geral de Proteção de Dados (LGPD).'],
-      ['2. Dados e finalidade', 'Podemos receber dados fornecidos voluntariamente em contatos por e-mail, WhatsApp ou redes sociais. Essas informações são usadas exclusivamente para responder solicitações, conduzir tratativas comerciais e manter o relacionamento profissional.'],
-      ['3. Compartilhamento e segurança', 'Não comercializamos dados pessoais. Informações poderão ser compartilhadas somente quando necessário para cumprir obrigações legais ou viabilizar uma operação solicitada, com medidas razoáveis de segurança.'],
-      ['4. Seus direitos', 'Você pode solicitar confirmação, acesso, correção ou exclusão de seus dados pelos canais de contato indicados neste site.'],
-    ],
     termsTitle: 'Termos de Uso',
     termsBody: [
       ['1. Uso do site', 'Este site apresenta informações institucionais da OTTE CITRUS. Ao acessá-lo, você concorda em utilizá-lo de forma lícita e responsável.'],
@@ -223,7 +243,7 @@ const content = {
     nameTitle: 'The origin of our name',
     nameText: 'OTTE is the signature of a family origin and a personal commitment to every negotiation. CITRUS directly expresses the world to which the company dedicates its expertise, energy and future.',
     pillars: [
-      ['Mission', 'Engage in the commercial intermediation of citrus, serving producers, packing houses, and industrial processorswith seriousness and commitment.'],
+      ['Mission', 'Engage in the commercial intermediation of citrus, serving producers, packing houses, and industrial processors with seriousness and commitment.'],
       ['Vision', 'Become a nationwide reference in citrus brokerage, recognized for trust and excellence in every operation.'],
       ['Values', 'Ethics, proximity, transparency, commitment, expertise and respect for the field.'],
     ],
@@ -295,16 +315,11 @@ const content = {
     openMap: 'Open in Google Maps',
     footerText: 'Citrus brokerage for the fresh market and industry.',
     privacy: 'Privacy Policy',
+    cookiesPolicy: 'Cookie Policy',
+    cookiePrefs: 'Cookie preferences',
     terms: 'Terms of Use',
     rights: 'All rights reserved.',
     legalUpdated: 'Last updated: May 2025',
-    privacyTitle: 'Privacy Policy',
-    privacyBody: [
-      ['1. Privacy commitment', 'OTTE CITRUS respects your privacy and processes personal data in accordance with applicable Brazilian legislation, including the General Data Protection Law (LGPD).'],
-      ['2. Data and purpose', 'We may receive data voluntarily provided through email, WhatsApp or social media. This information is used solely to answer requests, conduct commercial discussions and maintain professional relationships.'],
-      ['3. Sharing and security', 'We do not sell personal data. Information may only be shared when required by law or necessary to deliver a requested operation, with reasonable security measures.'],
-      ['4. Your rights', 'You may request confirmation, access, correction or deletion of your data through the contact channels shown on this website.'],
-    ],
     termsTitle: 'Terms of Use',
     termsBody: [
       ['1. Website use', 'This website provides institutional information about OTTE CITRUS. By accessing it, you agree to use it lawfully and responsibly.'],
@@ -379,11 +394,15 @@ export default function App() {
   const [page, setPage] = useState<Page>(() => pageFromPath(window.location.pathname))
   const [menuOpen, setMenuOpen] = useState(false)
   const [loading, setLoading] = useState(true)
+  const isDesktop = useIsDesktop()
   const t = content[lang]
 
   // Lenis (uma única vez) + efeito cortina/parallax dos heros (reconstruído a cada troca de página)
   useSmoothScroll()
   useHeroCurtain(page)
+
+  // Ferramentas de análise/marketing só entram aqui, e só depois da autorização (ver consent/trackers.ts)
+  useEffect(() => initTrackers(), [])
 
   // Transição entre páginas: a cortina cobre a tela, a rota troca por baixo e a cortina segue para a direita
   const transition = useRef<PageTransitionHandle>(null)
@@ -411,7 +430,7 @@ export default function App() {
       scrollToTop() // já está nela: só sobe suavemente
       return
     }
-    void transition.current?.run(() => commit(next, true), { preload: heroImages[next] }).then(syncWithUrl)
+    void transition.current?.run(() => commit(next, true), { preload: preloadFor(next) }).then(syncWithUrl)
   }
 
   useEffect(() => {
@@ -421,7 +440,7 @@ export default function App() {
       const handle = transition.current
       if (!handle) return commit(next, false)
       if (handle.busy) return // o syncWithUrl ao fim da transição atual acerta a tela
-      void handle.run(() => commit(next, false), { preload: heroImages[next] }).then(syncWithUrl)
+      void handle.run(() => commit(next, false), { preload: preloadFor(next) }).then(syncWithUrl)
     }
     window.addEventListener('popstate', pop)
     return () => window.removeEventListener('popstate', pop)
@@ -447,9 +466,15 @@ export default function App() {
   const Home = () => (
     <>
       <section className="hero">
-        <video autoPlay muted loop playsInline preload="auto" poster="/media/orchard-aisle.webp" aria-label={lang === 'pt' ? 'Pomar de laranjas' : 'Orange orchard'}>
-          <source src="/media/orchard-tour.mp4" type="video/mp4" />
-        </video>
+        {isDesktop ? (
+          // Desktop: imagem fixa (sem vídeo, que nem é baixado)
+          <img src="/images/orchard-hero.png" alt="" />
+        ) : (
+          // Mobile: continua com o vídeo
+          <video autoPlay muted loop playsInline preload="auto" poster="/media/orchard-aisle.webp" aria-label={lang === 'pt' ? 'Pomar de laranjas' : 'Orange orchard'}>
+            <source src="/media/orchard-tour.mp4" type="video/mp4" />
+          </video>
+        )}
         <div className="hero-shade" />
         <div className="container hero-content">
           <div className="hero-copy">
@@ -547,14 +572,15 @@ export default function App() {
           <a className="contact-item reveal" href="https://instagram.com/otte_citrus" target="_blank" rel="noreferrer"><Icon name="insta" size={25} /><div><span>{t.instagram}</span><strong>@otte_citrus</strong></div><Icon name="arrow" /></a>
           <div className="contact-location reveal"><Icon name="pin" size={25} /><div><span>{t.location}</span><strong>{t.locationText}</strong></div></div>
         </div>
-        <div className="map-wrap reveal"><iframe title="Conchal - SP" src="https://www.google.com/maps?q=Conchal%20SP%20Brasil&z=12&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a href="https://maps.google.com/?q=Conchal+SP+Brasil" target="_blank" rel="noreferrer">{t.openMap}<Icon name="arrow" /></a></div>
+        <div className="map-wrap reveal"><MapEmbed lang={lang} title="Conchal - SP" src="https://www.google.com/maps?q=Conchal%20SP%20Brasil&z=12&output=embed" /><a href="https://maps.google.com/?q=Conchal+SP+Brasil" target="_blank" rel="noreferrer">{t.openMap}<Icon name="arrow" /></a></div>
       </div></section>
     </>
   )
 
-  const Legal = ({ type }: { type: 'privacy' | 'terms' }) => {
-    const title = type === 'privacy' ? t.privacyTitle : t.termsTitle
-    const body = type === 'privacy' ? t.privacyBody : t.termsBody
+  const Legal = ({ type }: { type: 'privacy' | 'cookies' | 'terms' }) => {
+    if (type !== 'terms') return <LegalPage kind={type} lang={lang} onNavigate={navigate} />
+    const title = t.termsTitle
+    const body = t.termsBody
     return <><section className="legal-hero"><div className="container"><span className="eyebrow">OTTE CITRUS</span><h1>{title}</h1><p>{t.legalUpdated}</p></div></section><section className="legal-content"><div className="container legal-inner">{body.map(([heading, text]) => <article key={heading}><h2>{heading}</h2><p>{text}</p></article>)}</div></section></>
   }
 
@@ -574,10 +600,11 @@ export default function App() {
   }
 
   // Chamados como funções (e não como <Componente />) para o React não remontar a página a cada re-render
-  const pages: Record<Page, () => React.ReactNode> = { home: Home, company: Company, citrus: Citrus, operations: Operations, contact: Contact, privacy: () => Legal({ type: 'privacy' }), terms: () => Legal({ type: 'terms' }) }
+  const pages: Record<Page, () => React.ReactNode> = { home: Home, company: Company, citrus: Citrus, operations: Operations, contact: Contact, privacy: () => Legal({ type: 'privacy' }), cookies: () => Legal({ type: 'cookies' }), terms: () => Legal({ type: 'terms' }) }
 
   return (
     <div>
+      <CookieBanner lang={lang} ready={!loading} onNavigate={navigate} />
       <header className="header">
         <div className="container header-inner">
           <button className="logo-button" onClick={() => navigate('home')}><Logo /></button>
@@ -601,7 +628,7 @@ export default function App() {
         </div>
       </header>
       <main>{pages[page]()}</main>
-      <footer className="footer"><div className="container footer-main"><Logo inverted /><p>{t.footerText}</p><div className="footer-nav">{t.nav.map(([key, label]) => <button key={key} onClick={() => navigate(key)}>{label}</button>)}</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} OTTE CITRUS. {t.rights}</span><div><button onClick={() => navigate('privacy')}>{t.privacy}</button><button onClick={() => navigate('terms')}>{t.terms}</button></div></div></footer>
+      <footer className="footer"><div className="container footer-main"><Logo inverted /><p>{t.footerText}</p><div className="footer-nav">{t.nav.map(([key, label]) => <button key={key} onClick={() => navigate(key)}>{label}</button>)}</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} OTTE CITRUS. {t.rights}</span><div><button onClick={() => navigate('privacy')}>{t.privacy}</button><button onClick={() => navigate('cookies')}>{t.cookiesPolicy}</button><button onClick={openCookiePreferences}>{t.cookiePrefs}</button><button onClick={() => navigate('terms')}>{t.terms}</button></div></div></footer>
       <a className="whatsapp-float" href="https://wa.me/?text=Olá%2C%20OTTE%20CITRUS!" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" size={27} /></a>
       <PageTransition ref={transition} />
       {loading && <Preloader onDone={() => setLoading(false)} />}

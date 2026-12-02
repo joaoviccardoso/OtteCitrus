@@ -1,0 +1,100 @@
+/*
+ * LGPD: banner de cookies, painel de preferências, mapa bloqueado e páginas de política.
+ * Usa as variáveis do index.css (--green, --orange, --cream, --line...) e os mesmos cantos retos do resto do site.
+ * Animações são desligadas por `prefers-reduced-motion` (regra global já existente no index.css).
+ */
+
+/* Foco bem visível (verde escuro) nos componentes de consentimento */
+.cc-banner :is(a, button, input):focus-visible,
+.cc-dialog :is(a, button, input):focus-visible,
+.map-consent button:focus-visible,
+.legal-inner :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+.cc-switch input:focus-visible + i { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+
+html.consent-open, html.consent-open body { overflow: hidden; }
+
+/* Botões: "Aceitar" e "Rejeitar" têm exatamente o mesmo peso visual */
+.cc-btn { min-height: 46px; padding: 8px 14px; border: 1px solid var(--green); background: var(--green); color: #fff; font: 600 13px/1.25 'DM Sans', sans-serif; text-align: center; transition: background .25s, border-color .25s, color .25s, transform .25s; }
+.cc-btn:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-1px); }
+.cc-btn--ghost { background: transparent; color: var(--green); }
+.cc-btn--ghost:hover { background: rgba(35,107,58,.08); color: var(--green-dark); }
+.cc-btn--inline { padding-inline: 22px; }
+
+/* Banner */
+.cc-banner { position: fixed; z-index: 70; left: 24px; bottom: 24px; width: min(468px, calc(100% - 48px)); padding: 26px 26px 22px; background: #fff; color: var(--graphite); border: 1px solid var(--line); border-top: 3px solid var(--green); box-shadow: 0 18px 50px rgba(12,46,27,.22); animation: cc-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes cc-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes cc-fade { from { opacity: 0; } to { opacity: 1; } }
+.cc-title { margin: 0 0 10px; font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.cc-title--lg { font-size: 22px; }
+.cc-text { margin: 0; font-size: 13px; line-height: 1.7; color: #4f5b54; }
+.cc-text a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.cc-actions .cc-btn--ghost { grid-column: 1 / -1; }
+
+/* Painel de preferências */
+.cc-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(8,28,17,.55); backdrop-filter: blur(3px); animation: cc-fade .3s ease both; }
+.cc-dialog { width: min(660px, 100%); max-height: min(780px, calc(100svh - 40px)); display: flex; flex-direction: column; background: #fff; border-top: 3px solid var(--green); box-shadow: 0 30px 80px rgba(0,0,0,.35); outline: 0; animation: cc-rise .4s cubic-bezier(.2,.7,.2,1) both; }
+.cc-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 26px 28px 8px; }
+.cc-close { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; color: var(--graphite); }
+.cc-close:hover { color: var(--green); }
+.cc-dialog-body { overflow-y: auto; overscroll-behavior: contain; padding: 8px 28px 6px; }
+.cc-dialog-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px 28px 24px; border-top: 1px solid var(--line); }
+.cc-cat { padding: 20px 0; border-top: 1px solid var(--line); }
+.cc-cat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 22px; }
+.cc-cat h3 { margin: 0 0 6px; font-size: 16px; }
+.cc-cat-head p { margin: 0; font-size: 13px; line-height: 1.7; color: #4f5b54; }
+.cc-services-label { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6b766f; }
+.cc-services { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 12.5px; color: #3d4a43; }
+.cc-services li { position: relative; padding-left: 14px; }
+.cc-services li::before { content: ''; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; background: var(--orange); }
+.cc-services li span { color: #6b766f; }
+.cc-services-empty { margin: 0; font-size: 12.5px; color: #6b766f; }
+.cc-badge { flex: none; padding: 6px 10px; font-size: 11px; font-weight: 600; color: var(--green-dark); background: rgba(35,107,58,.1); white-space: nowrap; }
+.cc-links { padding: 16px 0 4px; border-top: 1px solid var(--line); }
+.cc-notice { min-height: 20px; margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--green); }
+.cc-link { margin: 0 0 14px; padding: 0; border: 0; background: none; color: var(--green); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cc-link:hover { color: var(--green-dark); }
+
+/* Interruptor: desmarcado por padrão; contraste de 3:1 mesmo desligado */
+.cc-switch { position: relative; flex: none; width: 48px; height: 28px; }
+.cc-switch input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cc-switch i { position: absolute; inset: 0; border-radius: 28px; background: #7d8a82; transition: background .25s; }
+.cc-switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .25s; }
+.cc-switch input:checked + i { background: var(--green); }
+.cc-switch input:checked + i::after { transform: translateX(20px); }
+
+/* Mapa bloqueado (dentro de .map-wrap) */
+.map-consent { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px 28px 100px; text-align: center; color: var(--graphite); background: linear-gradient(135deg, var(--cream), #e9eee8); }
+.map-consent svg { color: var(--green); }
+.map-consent h3 { margin: 0; font-size: 22px; }
+.map-consent p { max-width: 430px; margin: 0; font-size: 13.5px; line-height: 1.7; color: #4f5b54; }
+.map-consent-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+.map-consent-actions .cc-btn { padding-inline: 22px; }
+
+/* Políticas */
+.legal-inner ul { margin: 0 0 16px; padding-left: 20px; color: #657069; line-height: 1.8; list-style: disc; }
+.legal-inner li + li { margin-top: 6px; }
+.legal-inner p + p, .legal-inner ul + p, .legal-inner .legal-table-wrap + p { margin-top: 14px; }
+.legal-inner a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.legal-placeholder { padding: 0 4px; color: #8a4b00; background: #fff1d6; }
+.legal-table-wrap { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); }
+.legal-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px; }
+.legal-table th, .legal-table td { padding: 12px 14px; text-align: left; vertical-align: top; line-height: 1.6; color: #4f5b54; border-bottom: 1px solid var(--line); }
+.legal-table tr:last-child td { border-bottom: 0; }
+.legal-table th { font-family: 'Manrope', sans-serif; font-size: 12px; color: var(--graphite); background: var(--cream); }
+.legal-table td strong { color: var(--graphite); }
+
+@media (max-width: 700px) {
+  .cc-banner { left: 16px; right: 16px; bottom: 16px; width: auto; padding: 22px 20px 18px; max-height: calc(100svh - 32px); overflow-y: auto; }
+  .cc-actions { grid-template-columns: 1fr; }
+  .cc-backdrop { padding: 12px; align-items: end; }
+  .cc-dialog { max-height: calc(100svh - 24px); }
+  .cc-dialog-head { padding: 22px 20px 6px; }
+  .cc-dialog-body { padding-inline: 20px; }
+  .cc-dialog-foot { grid-template-columns: 1fr; padding: 16px 20px 20px; }
+  .cc-title--lg { font-size: 19px; }
+  .map-consent { gap: 10px; padding: 24px 18px 84px; }
+  .map-consent h3 { font-size: 18px; }
+  .map-consent p { font-size: 12.5px; }
+  .map-consent-actions { flex-direction: column; width: 100%; max-width: 320px; }
+}
