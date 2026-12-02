@@ -243,6 +243,13 @@ html.is-loading .hero-copy, html.is-loading .page-hero-content > * { animation-p
 .preloader-meta:before { content: ''; width: 36px; height: 2px; background: var(--orange); }
 .preloader-wave { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: clamp(58px, 7vw, 100px); transform: scaleY(-1); pointer-events: none; }
 @keyframes preloaderPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+/* Transição entre páginas: reutiliza o visual do Preloader (classes .preloader-*) */
+.page-transition { position: fixed; inset: 0; z-index: 90; overflow: hidden; display: none; }
+.page-transition.active { display: block; }
+/* Gutter sempre reservado: travar/destravar o scroll (Lenis) não muda a largura nem força relayout da página inteira */
+html { scrollbar-gutter: stable; }
+html.pt-hold .hero-copy, html.pt-hold .page-hero-content > * { animation-play-state: paused; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 980px) {

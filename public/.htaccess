@@ -1,0 +1,15 @@
+# SPA (React + Vite): qualquer rota do site (/contato, /citrus...) deve abrir o index.html.
+# Sem isto, o servidor procura uma pasta/arquivo "contato" e responde 404 ao recarregar a página.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteRule ^index\.html$ - [L]
+
+  # Arquivos e pastas que existem de verdade são servidos normalmente
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  # Pedidos com extensão (.png, .js, .mp4...) que não existem continuam dando 404 de verdade
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+  RewriteRule . /index.html [L]
+</IfModule>

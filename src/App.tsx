@@ -1,10 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { scrollToTop, useSmoothScroll } from './hooks/useSmoothScroll'
 import { useHeroCurtain } from './hooks/useHeroCurtain'
 import Preloader from './Preloader'
+import PageTransition, { type PageTransitionHandle } from './PageTransition'
 
 type Lang = 'pt' | 'en'
 type Page = 'home' | 'company' | 'citrus' | 'operations' | 'contact' | 'privacy' | 'terms'
+
+// Imagens do hero de cada página: a transição as baixa e decodifica enquanto a cortina ainda está entrando
+const heroImages: Record<Page, string[]> = {
+  home: ['/media/orchard-aisle.webp'], // poster do vídeo
+  company: ['/media/orchard-sunset.webp'],
+  citrus: ['/media/orange-cluster.webp'],
+  operations: ['/images/industry.png'],
+  contact: [],
+  privacy: [],
+  terms: [],
+}
 
 const pathToPage: Record<string, Page> = {
   '/': 'home',
@@ -17,6 +30,9 @@ const pathToPage: Record<string, Page> = {
 }
 
 const pageToPath = Object.fromEntries(Object.entries(pathToPage).map(([path, page]) => [page, path])) as Record<Page, string>
+
+/** Descobre a página pela URL, aceitando barra final (/contato/) e caindo na home se não existir. */
+const pageFromPath = (path: string): Page => pathToPage[path.length > 1 ? path.replace(/\/+$/, '') : path] || 'home'
 
 const content = {
   pt: {
@@ -360,7 +376,7 @@ function WaveDivider({ color, className = '' }: { color: string; className?: str
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('pt')
-  const [page, setPage] = useState<Page>(() => pathToPage[window.location.pathname] || 'home')
+  const [page, setPage] = useState<Page>(() => pageFromPath(window.location.pathname))
   const [menuOpen, setMenuOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const t = content[lang]
@@ -369,26 +385,60 @@ export default function App() {
   useSmoothScroll()
   useHeroCurtain(page)
 
+  // Transição entre páginas: a cortina cobre a tela, a rota troca por baixo e a cortina segue para a direita
+  const transition = useRef<PageTransitionHandle>(null)
+  const pageRef = useRef(page) // página realmente exibida (evita closures antigas no popstate)
+
+  // Troca a página de forma síncrona (flushSync) para o DOM novo já existir quando a cortina revelar
+  const commit = useCallback((next: Page, push: boolean) => {
+    if (push) window.history.pushState({}, '', pageToPath[next])
+    pageRef.current = next
+    flushSync(() => {
+      setPage(next)
+      setMenuOpen(false)
+    })
+  }, [])
+
+  // Se o usuário usou voltar/avançar durante uma transição, a URL pode estar à frente da tela
+  const syncWithUrl = useCallback(() => {
+    const target = pageFromPath(window.location.pathname)
+    if (target !== pageRef.current) commit(target, false)
+  }, [commit])
+
   const navigate = (next: Page) => {
-    window.history.pushState({}, '', pageToPath[next])
-    setPage(next)
     setMenuOpen(false)
-    scrollToTop(true)
+    if (next === pageRef.current) {
+      scrollToTop() // já está nela: só sobe suavemente
+      return
+    }
+    void transition.current?.run(() => commit(next, true), { preload: heroImages[next] }).then(syncWithUrl)
   }
 
   useEffect(() => {
-    const pop = () => setPage(pathToPage[window.location.pathname] || 'home')
+    const pop = () => {
+      const next = pageFromPath(window.location.pathname)
+      if (next === pageRef.current) return
+      const handle = transition.current
+      if (!handle) return commit(next, false)
+      if (handle.busy) return // o syncWithUrl ao fim da transição atual acerta a tela
+      void handle.run(() => commit(next, false), { preload: heroImages[next] }).then(syncWithUrl)
+    }
     window.addEventListener('popstate', pop)
     return () => window.removeEventListener('popstate', pop)
-  }, [])
+  }, [commit, syncWithUrl])
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) entry.target.classList.add('visible')
     }), { threshold: 0.12 })
-    const timer = window.setTimeout(() => document.querySelectorAll('.reveal').forEach((el) => observer.observe(el)), 30)
-    return () => { window.clearTimeout(timer); observer.disconnect() }
+    let timer = 0
+    const start = () => { timer = window.setTimeout(() => document.querySelectorAll('.reveal').forEach((el) => observer.observe(el)), 30) }
+    // Em troca de página, espera a cortina começar a sair para os .reveal animarem à vista
+    const holding = document.documentElement.classList.contains('pt-hold')
+    if (holding) window.addEventListener('page-transition:reveal', start, { once: true })
+    else start()
+    return () => { window.clearTimeout(timer); window.removeEventListener('page-transition:reveal', start); observer.disconnect() }
   }, [page, lang])
 
   const LinkButton = ({ to, children, className = '' }: { to: Page; children: React.ReactNode; className?: string }) =>
@@ -553,6 +603,7 @@ export default function App() {
       <main>{pages[page]()}</main>
       <footer className="footer"><div className="container footer-main"><Logo inverted /><p>{t.footerText}</p><div className="footer-nav">{t.nav.map(([key, label]) => <button key={key} onClick={() => navigate(key)}>{label}</button>)}</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} OTTE CITRUS. {t.rights}</span><div><button onClick={() => navigate('privacy')}>{t.privacy}</button><button onClick={() => navigate('terms')}>{t.terms}</button></div></div></footer>
       <a className="whatsapp-float" href="https://wa.me/?text=Olá%2C%20OTTE%20CITRUS!" target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" size={27} /></a>
+      <PageTransition ref={transition} />
       {loading && <Preloader onDone={() => setLoading(false)} />}
     </div>
   )

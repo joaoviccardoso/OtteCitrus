@@ -26,6 +26,17 @@ export function scrollToTop(immediate = false) {
 }
 
 /**
+ * Ligar durante transições longas: se o navegador engasgar (ex.: rasterizando a página nova),
+ * o GSAP continua o movimento de onde parou em vez de "pular" para o tempo real, que é o que
+ * parece um corte seco. Desligar ao terminar restaura a configuração normal.
+ */
+export function forgiveLag(on: boolean) {
+  if (on) gsap.ticker.lagSmoothing(100, 16)
+  else if (lenis) gsap.ticker.lagSmoothing(0) // mesma configuração que o useSmoothScroll aplica
+  else gsap.ticker.lagSmoothing(500, 33) //      padrão do GSAP (Lenis desativado)
+}
+
+/**
  * Rolagem suave com Lenis, sincronizada com o ticker do GSAP/ScrollTrigger.
  * Chamar uma única vez, no topo da aplicação.
  *
